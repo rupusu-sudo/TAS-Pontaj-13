@@ -1,0 +1,10 @@
+Verificare statică automată locală: Python / ruleaza.py
+Nu este un raport oficial de conformitate MISRA.
+Așteptat: Pragurile și codurile de eroare au nume simbolice.
+Rezultat: FAIL
+L10: return -1;
+L25: 48
+L27: return -1;
+L33: return -2;
+L36: 48
+L37: 48

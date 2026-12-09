@@ -1,0 +1,22 @@
+Verificare statică automată locală: Python / ruleaza.py
+Nu este un raport oficial de conformitate MISRA.
+Așteptat: Nu se utilizează tipul int brut; convenție locală de portabilitate.
+Rezultat: FAIL
+L1: int
+L3: int
+L3: int
+L3: int
+L4: int
+L13: int
+L13: int
+L13: int
+L13: int
+L14: int
+L15: int
+L17: int
+L24: int
+L24: int
+L24: int
+L25: int
+L34: int
+L35: int

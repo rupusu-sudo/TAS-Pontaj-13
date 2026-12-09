@@ -1,0 +1,6 @@
+Verificare statică automată locală: Python / ruleaza.py
+Nu este un raport oficial de conformitate MISRA.
+Așteptat: Un singur return activ în fiecare funcție.
+Rezultat: FAIL
+pontaj_13_element: 2 return active
+pontaj_13_proces: 3 return active

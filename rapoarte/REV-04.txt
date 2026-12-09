@@ -1,0 +1,16 @@
+Verificare statică automată locală: Python / ruleaza.py
+Nu este un raport oficial de conformitate MISRA.
+Așteptat: Fiecare if are bloc delimitat cu acolade.
+Rezultat: FAIL
+L5: if (valoare < 0)
+        r
+L7: if (valoare > prag)
+        r
+L26: if (n < 0)
+        r
+L29: if (n == 0)
+        l
+L32: if (date == 0)
+        r
+L36: if (rezultat > 48)
+        r

@@ -1,0 +1,248 @@
+Execuție reală: gcc (Debian 14.2.0-19) 14.2.0
+Compilare: gcc -std=c11 -O0 -g -fno-builtin-log -fsanitize=undefined -fno-sanitize-recover=all pontaj_13.c driver.c -o pontaj_test
+Fiecare caz rulează în proces separat, cu UBSan. Driver C și Python; nu Google Test.
+T01–T20 reconstruite din Tema 2; T21 suplimentar.
+
+T01–T20: 9/20 PASS; T21: FAIL
+
+T01 | FAIL
+Intrare: n=-1; date=5
+Așteptat: retur=-1; apeluri=1; ultima=-1
+Comandă: pontaj_test -1 5
+Cod ieșire: 0
+stdout:
+retur=-1 apeluri=0 ultima=0
+
+stderr:
+(gol)
+
+T02 | FAIL
+Intrare: n=-2; date=NULL
+Așteptat: retur=-1; apeluri=1; ultima=-1
+Comandă: pontaj_test -2 NULL
+Cod ieșire: 0
+stdout:
+retur=-1 apeluri=0 ultima=0
+
+stderr:
+(gol)
+
+T03 | FAIL
+Intrare: n=0; date=NULL
+Așteptat: retur=-3; apeluri=1; ultima=0
+Comandă: pontaj_test 0 NULL
+Cod ieșire: 0
+stdout:
+log(0)
+log(0)
+retur=0 apeluri=2 ultima=0
+
+stderr:
+(gol)
+
+T04 | FAIL
+Intrare: n=0; date=5
+Așteptat: retur=-3; apeluri=1; ultima=0
+Comandă: pontaj_test 0 5
+Cod ieșire: 0
+stdout:
+log(0)
+log(0)
+retur=0 apeluri=2 ultima=0
+
+stderr:
+(gol)
+
+T05 | PASS
+Intrare: n=2; date=NULL
+Așteptat: retur=-2; apeluri=0; ultima=N/A
+Comandă: pontaj_test 2 NULL
+Cod ieșire: 0
+stdout:
+retur=-2 apeluri=0 ultima=0
+
+stderr:
+(gol)
+
+T06 | FAIL
+Intrare: n=1; date=-1
+Așteptat: retur=0; apeluri=1; ultima=0
+Comandă: pontaj_test 1 -1
+Cod ieșire: 1
+stdout:
+(gol)
+stderr:
+pontaj_13.c:35:25: runtime error: division by zero
+
+
+T07 | FAIL
+Intrare: n=1; date=0
+Așteptat: retur=0; apeluri=1; ultima=0
+Comandă: pontaj_test 1 0
+Cod ieșire: 1
+stdout:
+(gol)
+stderr:
+pontaj_13.c:35:25: runtime error: division by zero
+
+
+T08 | FAIL
+Intrare: n=1; date=1
+Așteptat: retur=1; apeluri=1; ultima=1
+Comandă: pontaj_test 1 1
+Cod ieșire: 1
+stdout:
+(gol)
+stderr:
+pontaj_13.c:35:25: runtime error: division by zero
+
+
+T09 | FAIL
+Intrare: n=1; date=47
+Așteptat: retur=47; apeluri=1; ultima=47
+Comandă: pontaj_test 1 47
+Cod ieșire: 1
+stdout:
+(gol)
+stderr:
+pontaj_13.c:35:25: runtime error: division by zero
+
+
+T10 | FAIL
+Intrare: n=1; date=48
+Așteptat: retur=48; apeluri=1; ultima=48
+Comandă: pontaj_test 1 48
+Cod ieșire: 1
+stdout:
+(gol)
+stderr:
+pontaj_13.c:35:25: runtime error: division by zero
+
+
+T11 | FAIL
+Intrare: n=1; date=49
+Așteptat: retur=48; apeluri=1; ultima=48
+Comandă: pontaj_test 1 49
+Cod ieșire: 1
+stdout:
+(gol)
+stderr:
+pontaj_13.c:35:25: runtime error: division by zero
+
+
+T12 | FAIL
+Intrare: n=1; date=2147483647
+Așteptat: retur=48; apeluri=1; ultima=48
+Comandă: pontaj_test 1 2147483647
+Cod ieșire: 1
+stdout:
+(gol)
+stderr:
+pontaj_13.c:35:25: runtime error: division by zero
+
+
+T13 | PASS
+Intrare: n=2; date=0, 0
+Așteptat: retur=0; apeluri=1; ultima=0
+Comandă: pontaj_test 2 0 0
+Cod ieșire: 0
+stdout:
+log(0)
+retur=0 apeluri=1 ultima=0
+
+stderr:
+(gol)
+
+T14 | PASS
+Intrare: n=2; date=1, 1
+Așteptat: retur=3; apeluri=1; ultima=3
+Comandă: pontaj_test 2 1 1
+Cod ieșire: 0
+stdout:
+log(3)
+retur=3 apeluri=1 ultima=3
+
+stderr:
+(gol)
+
+T15 | PASS
+Intrare: n=2; date=48, 0
+Așteptat: retur=48; apeluri=1; ultima=48
+Comandă: pontaj_test 2 48 0
+Cod ieșire: 0
+stdout:
+log(48)
+retur=48 apeluri=1 ultima=48
+
+stderr:
+(gol)
+
+T16 | PASS
+Intrare: n=2; date=0, 48
+Așteptat: retur=48; apeluri=1; ultima=48
+Comandă: pontaj_test 2 0 48
+Cod ieșire: 0
+stdout:
+log(48)
+retur=48 apeluri=1 ultima=48
+
+stderr:
+(gol)
+
+T17 | PASS
+Intrare: n=3; date=0, 1, 1
+Așteptat: retur=2; apeluri=1; ultima=2
+Comandă: pontaj_test 3 0 1 1
+Cod ieșire: 0
+stdout:
+log(2)
+retur=2 apeluri=1 ultima=2
+
+stderr:
+(gol)
+
+T18 | PASS
+Intrare: n=3; date=1, 0, 0
+Așteptat: retur=0; apeluri=1; ultima=0
+Comandă: pontaj_test 3 1 0 0
+Cod ieșire: 0
+stdout:
+log(0)
+retur=0 apeluri=1 ultima=0
+
+stderr:
+(gol)
+
+T19 | PASS
+Intrare: n=3; date=0, 0, 32
+Așteptat: retur=48; apeluri=1; ultima=48
+Comandă: pontaj_test 3 0 0 32
+Cod ieșire: 0
+stdout:
+log(48)
+retur=48 apeluri=1 ultima=48
+
+stderr:
+(gol)
+
+T20 | PASS
+Intrare: n=3; date=0, 0, 33
+Așteptat: retur=48; apeluri=1; ultima=48
+Comandă: pontaj_test 3 0 0 33
+Cod ieșire: 0
+stdout:
+log(48)
+retur=48 apeluri=1 ultima=48
+
+stderr:
+(gol)
+
+T21 | FAIL
+Intrare: n=10000; date=48 x 10000
+Așteptat: retur=48; apeluri=1; ultima=48
+Comandă: pontaj_test 10000 F 48
+Cod ieșire: 1
+stdout:
+(gol)
+stderr:
+pontaj_13.c:18:15: runtime error: signed integer overflow: 2147117328 + 454032 cannot be represented in type 'int'

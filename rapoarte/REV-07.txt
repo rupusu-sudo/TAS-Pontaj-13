@@ -1,0 +1,5 @@
+Verificare statică automată locală: Python / ruleaza.py
+Nu este un raport oficial de conformitate MISRA.
+Așteptat: Pointerul este comparat explicit cu NULL, conform convenției locale.
+Rezultat: FAIL
+L32: date == 0

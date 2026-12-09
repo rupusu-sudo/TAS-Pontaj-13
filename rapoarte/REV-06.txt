@@ -1,0 +1,5 @@
+Verificare statică automată locală: Python / ruleaza.py
+Nu este un raport oficial de conformitate MISRA.
+Așteptat: Bucla de numărare folosește for, conform convenției din Tema 1.
+Rezultat: FAIL
+L16: while (j < n)

@@ -1,0 +1,32 @@
+Execuție reală: gcc (Debian 14.2.0-19) 14.2.0
+Compilare: gcc -std=c11 -O0 -g -fno-builtin-log -fsanitize=undefined -fno-sanitize-recover=all pontaj_13.c driver.c -o pontaj_test
+Fiecare caz rulează în proces separat, cu UBSan. Driver C și Python; nu Google Test.
+T01–T20 reconstruite din Tema 2; T21 suplimentar.
+
+T03 | FAIL
+Intrare: n=0; date=NULL
+Așteptat: retur=-3; apeluri=1; ultima=0
+Comandă: pontaj_test 0 NULL
+Cod ieșire: 0
+stdout:
+log(0)
+log(0)
+retur=0 apeluri=2 ultima=0
+
+stderr:
+(gol)
+
+
+T04 | FAIL
+Intrare: n=0; date=5
+Așteptat: retur=-3; apeluri=1; ultima=0
+Comandă: pontaj_test 0 5
+Cod ieșire: 0
+stdout:
+log(0)
+log(0)
+retur=0 apeluri=2 ultima=0
+
+stderr:
+(gol)
+

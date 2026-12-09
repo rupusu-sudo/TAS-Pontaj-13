@@ -1,0 +1,5 @@
+Verificare statică automată locală: Python / ruleaza.py
+Nu este un raport oficial de conformitate MISRA.
+Așteptat: Nu există instrucțiuni return comentate.
+Rezultat: FAIL
+L10: /* return -1; */

@@ -1,0 +1,5 @@
+Verificare statică automată locală: Python / ruleaza.py
+Nu este un raport oficial de conformitate MISRA.
+Așteptat: Funcția publică este declarată într-un header dedicat și inclus în implementare.
+Rezultat: FAIL
+Lipsește header-ul dedicat și/sau includerea acestuia în fișierul original.

@@ -1,0 +1,14 @@
+Execuție reală: gcc (Debian 14.2.0-19) 14.2.0
+Compilare: gcc -std=c11 -O0 -g -fno-builtin-log -fsanitize=undefined -fno-sanitize-recover=all pontaj_13.c driver.c -o pontaj_test
+Fiecare caz rulează în proces separat, cu UBSan. Driver C și Python; nu Google Test.
+T01–T20 reconstruite din Tema 2; T21 suplimentar.
+
+T21 | FAIL
+Intrare: n=10000; date=48 x 10000
+Așteptat: retur=48; apeluri=1; ultima=48
+Comandă: pontaj_test 10000 F 48
+Cod ieșire: 1
+stdout:
+(gol)
+stderr:
+pontaj_13.c:18:15: runtime error: signed integer overflow: 2147117328 + 454032 cannot be represented in type 'int'
