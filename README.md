@@ -1,15 +1,6 @@
 <div align="center">
   <img src="docs/assets/pontaj-mark.svg" width="104" alt="Pontaj 13 QA">
-
-  <h1>Pontaj 13</h1>
-  <p><strong>Un cod C, 21 de scenarii de test, 14 probleme documentate</strong></p>
-  <p>Revizuire de cod, testare automată și raportarea defectelor funcției <code>pontaj_13_proces</code>.<br>Proiect de laborator TAS · Temele 1 și 2</p>
-
-  <a href="src/pontaj_13.c"><img alt="C" src="https://img.shields.io/badge/C-00599C?style=flat-square&logo=c&logoColor=white"></a>
-  <a href="tests/run_tests.py"><img alt="Python 3" src="https://img.shields.io/badge/Python-3-3776AB?style=flat-square&logo=python&logoColor=white"></a>
-  <a href="docs/methodology.md"><img alt="GCC și UBSan" src="https://img.shields.io/badge/GCC-UBSan-475569?style=flat-square"></a>
-  <a href="https://github.com/rupusu-sudo/TAS-Pontaj-13/issues"><img alt="14 issue-uri publicate" src="https://img.shields.io/badge/Issues-14%20publicate-0e7490?style=flat-square&logo=github&logoColor=white"></a>
-
+  
   <p>
     <a href="#pe-scurt">Pe scurt</a> ·
     <a href="#cum-se-citesc-cifrele">Cifrele</a> ·
