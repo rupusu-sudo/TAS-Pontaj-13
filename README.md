@@ -2,34 +2,42 @@
   <img src="docs/assets/pontaj-mark.svg" width="104" alt="Pontaj 13 QA">
 
   <h1>Pontaj 13</h1>
-  <p><strong>Software Testing &amp; Quality Assurance</strong></p>
-  <p>Revizuirea codului C, testare automată și raportarea defectelor funcției <code>pontaj_13_proces</code>.<br>Proiect de laborator TAS · Temele 1 și 2</p>
+  <p><strong>Un cod C, 21 de scenarii de test, 14 probleme documentate</strong></p>
+  <p>Revizuire de cod, testare automată și raportarea defectelor funcției <code>pontaj_13_proces</code>.<br>Proiect de laborator TAS · Temele 1 și 2</p>
 
   <a href="src/pontaj_13.c"><img alt="C" src="https://img.shields.io/badge/C-00599C?style=flat-square&logo=c&logoColor=white"></a>
-  <a href="docs/tema-2.md"><img alt="Google Test" src="https://img.shields.io/badge/Google%20Test-20%2F20%20PASS-238636?style=flat-square"></a>
-  <a href="docs/tema-2.md"><img alt="Visual Studio" src="https://img.shields.io/badge/Visual%20Studio-5C2D91?style=flat-square&logo=visualstudio&logoColor=white"></a>
   <a href="tests/run_tests.py"><img alt="Python 3" src="https://img.shields.io/badge/Python-3-3776AB?style=flat-square&logo=python&logoColor=white"></a>
   <a href="docs/methodology.md"><img alt="GCC și UBSan" src="https://img.shields.io/badge/GCC-UBSan-475569?style=flat-square"></a>
   <a href="https://github.com/rupusu-sudo/TAS-Pontaj-13/issues"><img alt="14 issue-uri publicate" src="https://img.shields.io/badge/Issues-14%20publicate-0e7490?style=flat-square&logo=github&logoColor=white"></a>
 
   <p>
-    <a href="#tema-2--testare-automată">Tema 2</a> ·
+    <a href="#pe-scurt">Pe scurt</a> ·
+    <a href="#cum-se-citesc-cifrele">Cifrele</a> ·
     <a href="#pornire-rapidă">Pornire rapidă</a> ·
-    <a href="#rezultate">Rezultate</a> ·
     <a href="#defecte-raportate">Defecte</a> ·
     <a href="#structura-proiectului">Structură</a> ·
-    <a href="docs/defects.md">Catalogul defectelor</a> ·
-    <a href="https://github.com/rupusu-sudo/TAS-Pontaj-13/issues">GitHub Issues</a>
+    <a href="docs/defects.md">Catalogul defectelor</a>
   </p>
 </div>
 
+<p align="center">
+  <img width="900" src="docs/assets/readme-banner.svg" alt="21 de scenarii funcționale: 9 conforme și 12 neconforme, grupate în 5 defecte. 9 verificări de revizuire dau 9 observații. Total: 14 issue-uri publicate.">
+</p>
+
 ---
 
-## Prezentare
+## Pe scurt
 
-Proiectul reunește revizuirea MISRA-C:2004 din Tema 1, testarea automată în Visual Studio cu Google Test din Tema 2 și retestarea separată a implementării originale pentru raportarea defectelor prin GitHub Issues.
+Lucrarea are o singură regulă: **codul din `src/` nu se modifică**. Scopul nu este să-l repare, ci să arate, cu dovezi care se pot reproduce, ce nu respectă. Pornind de la același cod, proiectul folosește două metode independente, care se completează:
 
-Sunt **14 issue-uri publicate**: 5 defecte funcționale și 9 observații de revizuire. Fiecare conține descriere, pași de reproducere, impact la nivel de aplicație și raportul automat atașat.
+|  | Testare funcțională · Tema 2 | Revizuire de cod · Tema 1 |
+| :--- | :--- | :--- |
+| **Întrebarea** | Face codul ce trebuie? | Este scris sigur și ușor de întreținut? |
+| **Metoda** | Driver C și stub pentru `pontaj_13_log`, rulate cu GCC și UBSan | Revizuire MISRA-C:2004 și analiză de structură |
+| **Rezultat** | 21 de scenarii: 9 conforme, 12 neconforme | 9 abateri confirmate |
+| **Se raportează ca** | 5 defecte · `BUG-01` … `BUG-05` | 9 observații · `REV-01` … `REV-09` |
+
+Împreună dau **14 issue-uri publicate** pe GitHub. Fiecare are descriere, pași de reproducere, impact la nivel de aplicație și raportul automat atașat.
 
 <table>
 <tr>
@@ -46,40 +54,35 @@ Revizuire MISRA-C:2004, analiză de structură și riscuri de implementare.
 
 **Tema 2 · Test automation**
 
-20 de scenarii în Visual Studio / Google Test, stub `pontaj_13_log`, driver `verifica` și verificări `EXPECT_EQ`.
+Scenarii funcționale, driver C, stub pentru log și retestare cu UBSan.
 
-[Raportul Tema 2 →](docs/tema-2.md)
+[Rapoartele →](reports/README.md)
 
 </td>
 </tr>
 </table>
 
-## Tema 2 · Testare automată
+## Cum se citesc cifrele
 
-<p align="center">
-  <img alt="20 din 20 teste trecute" src="https://img.shields.io/badge/Google%20Test-20%2F20%20PASS-238636?style=for-the-badge">
-  <img alt="7 ms" src="https://img.shields.io/badge/Durat%C4%83-7%20ms-0e7490?style=for-the-badge">
-</p>
+| Suită | Scenarii | Conforme | Neconforme |
+| :--- | ---: | ---: | ---: |
+| Tema 2 · T01–T20 | 20 | 9 | 11 |
+| Overflow · T21 | 1 | 0 | 1 |
+| **Total funcțional** | **21** | **9** | **12** |
 
-| Indicator din PDF | Rezultat |
-| :--- | :--- |
-| Mediu | Visual Studio / Google Test |
-| Teste executate | 20 |
-| Teste trecute / eșuate | 20 / 0 |
-| Durată | 7 ms |
-| Decision Coverage | 100% (16/16, analiză de cod) |
-| Requirement Coverage | 13/13 cerințe identificate asociate cu teste |
+La revizuire (REV-01–REV-09) nu există scenarii conforme sau neconforme, pentru că nu se rulează cod: fiecare dintre cele 9 verificări a găsit câte o abatere.
 
-Stub-ul `pontaj_13_log` reține numărul de apeluri și ultima valoare logată. Driverul `verifica` resetează valorile, apelează funcția și verifică prin `EXPECT_EQ`. Au fost folosite clase de echivalență, valori-limită, testare structurală și funcțională.
+Patru întrebări apar de obicei când se văd cifrele:
+
+- **De ce 12 scenarii neconforme, dar doar 5 defecte?** Un scenariu eșuat arată un simptom, iar defectul este cauza lui. Mai multe scenarii pot porni din aceeași cauză, așa că eșecurile se grupează. Trasabilitatea test → defect → issue este în [catalogul defectelor](docs/defects.md).
+- **De ce rata de trecere este doar 42,9%?** Cifra descrie codul testat, nu calitatea proiectului. Un cod conform cu cerințele ar trece toate cele 21 de scenarii. Rezultatul proiectului este ce a fost detectat și documentat.
+- **De ce nu este reparat codul?** Pentru că livrabilul este raportarea. Un cod reparat nu mai poate reproduce defectele, deci ar șterge exact dovezile din `reports/`.
+- **De ce revizuirea nu are PASS/FAIL?** Ea compară codul cu reguli de scriere și cu bune practici de structură, nu cu un comportament așteptat. Fiecare abatere devine o observație, una la una.
 
 > [!NOTE]
-> Rezultatele de mai sus sunt cele din raportul Tema 2, pe implementarea care tratează cazul n = 1. Acoperirea deciziilor este dedusă din analiza codului, iar cele 13 cerințe sunt identificate din cod, nu verificate față de specificația oficială. T11 și T12 nu separă plafonarea elementului de cea a rezultatului final.
-
-[**Consultă matricea completă T01–T20 și acoperirea →**](docs/tema-2.md)
+> Retestarea pe codul original a folosit GCC, Python și UBSan, nu Google Test în Visual Studio. Verificările de revizuire sunt locale și nu constituie o certificare MISRA. UBSan semnalează comportament nedefinit doar pe căile executate, deci lipsa unui avertisment nu este dovadă de corectitudine.
 
 ## Pornire rapidă
-
-Această procedură reproduce retestarea pentru raportarea defectelor pe codul original, nu execuția Google Test din PDF.
 
 **Necesare:** Linux sau WSL, Python 3, GCC cu suport UndefinedBehaviorSanitizer.
 
@@ -99,31 +102,30 @@ cd TAS-Pontaj-13
 python3 tests/run_tests.py
 ```
 
-**Rezultat așteptat pe codul original:** 9 PASS și 12 FAIL din 21 de teste funcționale. Eșecurile sunt păstrate intenționat, pentru că demonstrează defectele raportate, nu sunt erori ale suitei.
+**Rezultat așteptat pe codul original:** 9 conforme și 12 neconforme din 21 de scenarii. O nouă rulare scrie rapoartele în `reports/latest/`, fără a modifica dovezile arhivate din `reports/functional/` și `reports/review/`.
 
-O nouă rulare scrie rapoartele în `reports/latest/`, fără a modifica dovezile arhivate din `reports/functional/` și `reports/review/`.
+## De la test la issue
 
-## Rezultate
+Fiecare problemă urmează același drum, de la codul original la issue:
 
-### Retestarea codului original (GCC / Python / UBSan)
+```mermaid
+flowchart LR
+    A["<b>Cod C original</b><br/>src/pontaj_13.c<br/>nemodificat"] --> B["<b>Driver + stub</b><br/>driver C<br/>stub pontaj_13_log"]
+    B --> C["<b>Execuție</b><br/>run_tests.py<br/>GCC + UBSan"]
+    C --> D["<b>Rapoarte</b><br/>reports/<br/>summary.txt"]
+    D --> E["<b>GitHub Issues</b><br/>#1 – #14"]
+```
 
-<p align="center">
-  <a href="reports/summary.txt"><img width="720" src="docs/assets/readme-banner.svg" alt="21 teste funcționale: 9 trecute, 12 eșuate; 14 issue-uri publicate; rata de trecere 42,9%"></a>
-</p>
+Exemplu complet, pentru defectul critic **BUG-03**:
 
-| Suită | Executate | PASS | FAIL |
-| :--- | ---: | ---: | ---: |
-| Scenarii T01–T20 pe codul original | 20 | 9 | 11 |
-| Overflow · T21 | 1 | 0 | 1 |
-| **Total funcțional** | **21** | **9** | **12** |
-| Revizuire · REV-01–REV-09 | 9 | 0 | 9 |
+| Pas | Ce se întâmplă | Dovada |
+| :--- | :--- | :--- |
+| **1 · Scenariu** | T08 apelează funcția cu `n = 1` | `pontaj_test 1 1` |
+| **2 · Observație** | UBSan semnalează la rulare o împărțire la zero | `pontaj_13.c:35:25: runtime error: division by zero` |
+| **3 · Defect** | Se înregistrează ca BUG-03, severitate critică | [reports/functional/BUG-03.txt](reports/functional/BUG-03.txt) |
+| **4 · Issue** | Se publică cu pași de reproducere, impact și raport atașat | [Issue #3](https://github.com/rupusu-sudo/TAS-Pontaj-13/issues/3) |
 
-> [!NOTE]
-> Retestarea pe codul original a folosit GCC, Python și UBSan, nu Google Test în Visual Studio. Verificările de revizuire sunt locale și nu constituie o certificare MISRA. Eșecurile sunt așteptate pe implementarea originală.
-
-### Exemplu de defect reprodus
-
-Extras din raportul arhivat T08 (împărțire la zero):
+Raportul arhivat al scenariului T08, așa cum apare în repository:
 
 ```text
 T08 | FAIL
@@ -135,16 +137,12 @@ stderr:
 pontaj_13.c:35:25: runtime error: division by zero
 ```
 
-Cum se citește un raport:
-
 | Câmp | Semnificație |
 | :--- | :--- |
 | `Intrare` | Parametrii scenariului trimiși driverului |
-| `Așteptat` | Valoarea returnată, numărul de apeluri către stub-ul `log` din driverul C și ultima valoare jurnalizată |
+| `Așteptat` | Valoarea returnată, numărul de apeluri către stub-ul `pontaj_13_log` și ultima valoare jurnalizată |
 | `Comandă` | Comanda exactă, pentru reproducere manuală |
 | `stderr` | Mesajul UBSan, cu locul defectului (`fișier:linie:coloană`) |
-
-[Raport BUG-03 →](reports/functional/BUG-03.txt) · [Issue #3 →](https://github.com/rupusu-sudo/TAS-Pontaj-13/issues/3) · [Raport complet →](reports/summary.txt)
 
 ## Defecte raportate
 
@@ -175,16 +173,6 @@ Cum se citește un raport:
 
 </details>
 
-## Cum funcționează
-
-```mermaid
-flowchart LR
-    A["<b>Cod C original</b><br/>src/pontaj_13.c<br/>nemodificat"] --> B["<b>Driver + stub</b><br/>driver C<br/>stub log"]
-    B --> C["<b>Execuție</b><br/>run_tests.py<br/>GCC + UBSan"]
-    C --> D["<b>Rapoarte</b><br/>reports/<br/>summary.txt"]
-    D --> E["<b>GitHub Issues</b><br/>#1 – #14"]
-```
-
 ## Structura proiectului
 
 ```text
@@ -193,7 +181,7 @@ flowchart LR
 │   └── pontaj_13.c        # implementarea originală, fără remedieri
 ├── tests/
 │   ├── run_tests.py       # runner: rulează suita și generează rapoartele
-│   └── driver.c           # driver C și stub pentru log
+│   └── …                  # driver C și stub pentru pontaj_13_log
 ├── reports/
 │   ├── README.md          # ghid pentru rapoarte
 │   ├── summary.txt        # centralizarea rezultatelor
@@ -203,17 +191,13 @@ flowchart LR
 └── docs/
     ├── methodology.md     # procedura de verificare și limitele ei
     ├── defects.md         # catalogul defectelor
-    ├── tema-2.md          # raportul inițial Google Test
     └── assets/            # sigla și bannerul din acest README
 ```
-
-## Documentație
 
 | Resursă | Conținut |
 | :--- | :--- |
 | [Source code](src/) | Implementarea originală, fără remedieri |
-| [Tema 2](docs/tema-2.md) | Matricea testelor Google Test și acoperirea din PDF |
-| [Test suite](tests/) | Driver C și runner Python pentru retestare |
+| [Test suite](tests/) | Driver C și runner Python |
 | [Test evidence](reports/) | Rapoarte individuale și centralizare |
 | [Defect catalog](docs/defects.md) | Trasabilitate completă a celor 14 probleme |
 | [Methodology](docs/methodology.md) | Procedură de verificare și limite |
