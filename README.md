@@ -17,38 +17,51 @@
   <a href="#documentație">Documentație</a>
 </p>
 
-## Despre
 
-Proiect de laborator TAS pentru revizuirea codului, testarea automată și raportarea defectelor funcției `pontaj_13_proces`.
+<p><img src="docs/assets/section-divider.svg" width="100%" height="4" alt=""></p>
 
-## Rezultate
+### Despre
 
-**Tema 2 — implementare refactorizată**
+Proiect de laborator TAS: revizuirea codului (Tema 1), testarea automată (Tema 2) și raportarea defectelor funcției `pontaj_13_proces`.
 
-- 20/20 teste trecute în Visual Studio / Google Test, în 7 ms.
-- Decision Coverage: 16/16, prin analiza codului.
-- Requirement Coverage: 13/13 cerințe identificate cu teste asociate.
 
-**Retestarea codului original**
+<p><img src="docs/assets/section-divider.svg" width="100%" height="4" alt=""></p>
 
-- 21 de teste: 9 PASS, 12 FAIL, inclusiv testul suplimentar T21 pentru overflow.
-- Mediu: GCC, Python și UBSan.
+### Rezultate
 
-## Defecte
+**Tema 2 · Visual Studio / Google Test**
 
-- [#1 — Retur incorect pentru n = 0](https://github.com/rupusu-sudo/TAS-Pontaj-13/issues/1)
-- [#2 — Lipsa logării pentru n negativ](https://github.com/rupusu-sudo/TAS-Pontaj-13/issues/2)
-- [#3 — Împărțire la zero pentru n = 1 (critic)](https://github.com/rupusu-sudo/TAS-Pontaj-13/issues/3)
-- [#4 — Logare dublă pentru n = 0](https://github.com/rupusu-sudo/TAS-Pontaj-13/issues/4)
-- [#5 — Overflow al sumei ponderate](https://github.com/rupusu-sudo/TAS-Pontaj-13/issues/5)
+20/20 teste trecute, în 7 ms. Acoperirea deciziilor: 16/16, stabilită prin analiza codului. Cerințe identificate cu teste asociate: 13/13.
 
-Alte 9 issue-uri documentează observațiile de revizuire din Tema 1. Verificările de revizuire sunt locale, nu o certificare MISRA.
+**Retestarea codului original · GCC / Python / UBSan**
 
-[Toate cele 14 issue-uri](https://github.com/rupusu-sudo/TAS-Pontaj-13/issues) · [Catalogul defectelor și dovezile](docs/defects.md)
+9 teste trecute și 12 eșuate din 21, inclusiv testul suplimentar T21 pentru overflow.
 
-## Rulare
+[Scenariile Tema 2](docs/tema-2.md) · [Raportul retestării](reports/summary.txt)
 
-Retestarea codului original necesită Python 3 și GCC cu UBSan (Linux / WSL).
+
+<p><img src="docs/assets/section-divider.svg" width="100%" height="4" alt=""></p>
+
+### Defecte
+
+**5 defecte funcționale**
+
+- [BUG-01](https://github.com/rupusu-sudo/TAS-Pontaj-13/issues/1) — Retur incorect pentru `n = 0` · [Raport](reports/functional/BUG-01.txt)
+- [BUG-02](https://github.com/rupusu-sudo/TAS-Pontaj-13/issues/2) — Lipsa logării pentru `n < 0` · [Raport](reports/functional/BUG-02.txt)
+- [BUG-03](https://github.com/rupusu-sudo/TAS-Pontaj-13/issues/3) — Împărțire la zero pentru `n = 1` (**critic**) · [Raport](reports/functional/BUG-03.txt)
+- [BUG-04](https://github.com/rupusu-sudo/TAS-Pontaj-13/issues/4) — Logare dublă pentru `n = 0` · [Raport](reports/functional/BUG-04.txt)
+- [BUG-05](https://github.com/rupusu-sudo/TAS-Pontaj-13/issues/5) — Overflow al sumei ponderate · [Raport](reports/functional/BUG-05.txt)
+
+**9 observații de revizuire** — verificări locale de cod, fără certificare MISRA.
+
+[Toate cele 14 issue-uri](https://github.com/rupusu-sudo/TAS-Pontaj-13/issues) · [Catalogul complet](docs/defects.md)
+
+
+<p><img src="docs/assets/section-divider.svg" width="100%" height="4" alt=""></p>
+
+### Rulare
+
+Retestarea codului original: Python 3 și GCC cu UBSan (Linux / WSL).
 
 ```bash
 git clone https://github.com/rupusu-sudo/TAS-Pontaj-13.git
@@ -56,15 +69,16 @@ cd TAS-Pontaj-13
 python3 tests/run_tests.py
 ```
 
-Rapoartele noi se salvează în `reports/latest/`, fără a modifica dovezile arhivate.
+Rapoartele noi se salvează în `reports/latest/`.
 
-## Documentație
 
-- [Tema 2 — scenarii de test și coverage](docs/tema-2.md)
-- [Metodologia de verificare](docs/methodology.md)
-- [Raportul complet al retestării](reports/summary.txt)
-- [Cod sursă](src/) · [Teste](tests/)
+<p><img src="docs/assets/section-divider.svg" width="100%" height="4" alt=""></p>
 
----
+### Documentație
+
+[Metodologie](docs/methodology.md) · [Rapoarte](reports/) · [Cod sursă](src/) · [Teste](tests/)
+
+
+<p><img src="docs/assets/section-divider.svg" width="100%" height="4" alt=""></p>
 
 Autor: [@rupusu-sudo](https://github.com/rupusu-sudo)
