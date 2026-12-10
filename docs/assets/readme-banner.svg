@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="280" viewBox="0 0 1200 280" role="img" aria-labelledby="title desc">
+<title id="title">TAS / Pontaj 13</title><desc id="desc">Software testing, code review and defect tracking.</desc>
+<defs><linearGradient id="bg" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#101c30"/><stop offset="1" stop-color="#162c46"/></linearGradient><pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#88a8c6" stroke-opacity=".08"/></pattern></defs>
+<rect width="1200" height="280" rx="18" fill="url(#bg)"/><rect width="1200" height="280" rx="18" fill="url(#grid)"/>
+<rect x="44" y="46" width="5" height="186" rx="2.5" fill="#58d5b6"/>
+<g font-family="Arial, Helvetica, sans-serif"><text x="76" y="70" font-size="17" font-weight="700" letter-spacing="3.5" fill="#8ddcc9">TAS  /  TEMELE 1 &amp; 2</text><text x="74" y="143" font-size="62" font-weight="700" fill="#f3f7fc">Pontaj 13</text><text x="77" y="186" font-size="23" fill="#d0dfed">Testare automată · Revizuire de cod · Raportarea defectelor</text><text x="77" y="227" font-size="16" letter-spacing="1.4" fill="#8fa9c3">C  /  PYTHON  /  GCC &amp; UBSAN  /  GITHUB ISSUES</text></g>
+<g transform="translate(943 51)" stroke-linecap="round" stroke-linejoin="round"><rect width="204" height="178" rx="13" fill="#0c1728" stroke="#47627f"/><path d="M0 37H204" stroke="#47627f"/><circle cx="18" cy="19" r="4" fill="#ed8190"/><circle cx="32" cy="19" r="4" fill="#e1bd73"/><circle cx="46" cy="19" r="4" fill="#58d5b6"/><path d="M49 66L30 85L49 104M155 66L174 85L155 104M117 63L87 107" fill="none" stroke="#8ddcc9" stroke-width="5"/><path d="M28 137H176M28 151H118" stroke="#47627f" stroke-width="5"/></g>
+</svg>
