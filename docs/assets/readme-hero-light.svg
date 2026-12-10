@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="250" viewBox="0 0 1000 250" role="img" aria-labelledby="title description">
+<title id="title">Pontaj 13</title>
+<desc id="description">Tema 2: 20 de teste trecute din 20. Retestare cod original: 9 trecute și 12 eșuate. 14 issue-uri, dintre care 5 defecte funcționale și 9 observații de revizuire.</desc>
+
+<rect width="1000" height="4" fill="#1a7f37"/>
+<g font-family="Arial, Helvetica, sans-serif">
+<text x="30" y="34" fill="#59636e" font-size="12" font-weight="700" letter-spacing="2">TAS / TEMELE 1 ȘI 2</text>
+<text x="30" y="91" fill="#1f2328" font-size="48" font-weight="700">Pontaj 13</text>
+<text x="32" y="118" fill="#424a53" font-size="17">Revizuire de cod · Testare automată · Raportarea defectelor</text>
+<g transform="translate(831 30)" fill="none" stroke="#59636e" stroke-width="2.5" stroke-linecap="square"><path d="M25 14L6 35 25 56M80 14L99 35 80 56M63 7L42 63"/><path d="M8 80H97" stroke="#d0d7de"/></g>
+<path d="M30 140H970M348 158V224M674 158V224" stroke="#d0d7de"/>
+<text x="30" y="169" fill="#59636e" font-size="12" font-weight="700" letter-spacing="1">TEMA 2 / GOOGLE TEST</text>
+<text x="30" y="205" fill="#1a7f37" font-size="30" font-weight="700">20/20</text><text x="128" y="205" fill="#424a53" font-size="15">teste trecute</text>
+<text x="30" y="226" fill="#59636e" font-size="12">Visual Studio · 7 ms</text>
+<text x="374" y="169" fill="#59636e" font-size="12" font-weight="700" letter-spacing="1">RETESTARE / COD ORIGINAL</text>
+<text x="374" y="205" fill="#1a7f37" font-size="30" font-weight="700">9</text><text x="398" y="205" fill="#424a53" font-size="14">PASS</text><text x="461" y="205" fill="#cf222e" font-size="30" font-weight="700">12</text><text x="505" y="205" fill="#424a53" font-size="14">FAIL</text>
+<text x="374" y="226" fill="#59636e" font-size="12">GCC · Python · UBSan</text>
+<text x="700" y="169" fill="#59636e" font-size="12" font-weight="700" letter-spacing="1">GITHUB ISSUES</text>
+<text x="700" y="205" fill="#1f2328" font-size="30" font-weight="700">14</text><text x="748" y="205" fill="#424a53" font-size="15">probleme raportate</text>
+<text x="700" y="226" fill="#59636e" font-size="12">5 defecte · 9 observații de revizuire</text>
+</g></svg>

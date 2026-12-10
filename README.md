@@ -1,5 +1,9 @@
 <p align="center">
-  <img src="docs/assets/readme-hero.svg" width="100%" alt="Pontaj 13 — Tema 2: 20/20 teste trecute; retestare: 9 PASS, 12 FAIL; 14 issue-uri">
+  <picture>
+    <source media="(prefers-color-scheme: light)" srcset="docs/assets/readme-hero-light.svg">
+    <source media="(prefers-color-scheme: dark)" srcset="docs/assets/readme-hero.svg">
+    <img src="docs/assets/readme-hero.svg" width="100%" alt="Pontaj 13 — Tema 2: 20/20 teste trecute; retestare: 9 PASS, 12 FAIL; 14 issue-uri">
+  </picture>
 </p>
 
 <p align="center">
@@ -20,14 +24,14 @@
 
 <p><img src="docs/assets/section-divider.svg" width="100%" height="4" alt=""></p>
 
-### Despre
+### <img src="docs/assets/icons/info.svg" width="20" height="20" align="absmiddle" alt=""> Despre
 
 Proiect de laborator TAS: revizuirea codului (Tema 1), testarea automată (Tema 2) și raportarea defectelor funcției `pontaj_13_proces`.
 
 
 <p><img src="docs/assets/section-divider.svg" width="100%" height="4" alt=""></p>
 
-### Rezultate
+### <img src="docs/assets/icons/results.svg" width="20" height="20" align="absmiddle" alt=""> Rezultate
 
 **Tema 2 · Visual Studio / Google Test**
 
@@ -42,7 +46,7 @@ Proiect de laborator TAS: revizuirea codului (Tema 1), testarea automată (Tema 
 
 <p><img src="docs/assets/section-divider.svg" width="100%" height="4" alt=""></p>
 
-### Defecte
+### <img src="docs/assets/icons/bug.svg" width="20" height="20" align="absmiddle" alt=""> Defecte
 
 **5 defecte funcționale**
 
@@ -59,7 +63,7 @@ Proiect de laborator TAS: revizuirea codului (Tema 1), testarea automată (Tema 
 
 <p><img src="docs/assets/section-divider.svg" width="100%" height="4" alt=""></p>
 
-### Rulare
+### <img src="docs/assets/icons/terminal.svg" width="20" height="20" align="absmiddle" alt=""> Rulare
 
 Retestarea codului original: Python 3 și GCC cu UBSan (Linux / WSL).
 
@@ -74,7 +78,7 @@ Rapoartele noi se salvează în `reports/latest/`.
 
 <p><img src="docs/assets/section-divider.svg" width="100%" height="4" alt=""></p>
 
-### Documentație
+### <img src="docs/assets/icons/docs.svg" width="20" height="20" align="absmiddle" alt=""> Documentație
 
 [Metodologie](docs/methodology.md) · [Rapoarte](reports/) · [Cod sursă](src/) · [Teste](tests/)
 
