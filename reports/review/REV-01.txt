@@ -2,8 +2,14 @@ gcc (Debian 14.2.0-19) 14.2.0
 Test compilare: #include <math.h> urmat de #include "pontaj_13.c"
 Așteptat: compilare fără conflict de tip.
 Rezultat: FAIL, cod 1
-Extras din stderr al execuției arhivate:
+In file included from /tmp/tmpbbhddp_1/probe.c:2:
 ./pontaj_13.c:1:13: error: conflicting types for ‘log’; have ‘void(int)’
     1 | extern void log(int valoare);
       |             ^~~
+In file included from /usr/include/features.h:523,
+                 from /usr/include/x86_64-linux-gnu/bits/libc-header-start.h:33,
+                 from /usr/include/math.h:27,
+                 from /tmp/tmpbbhddp_1/probe.c:1:
 /usr/include/x86_64-linux-gnu/bits/mathcalls.h:122:1: note: previous declaration of ‘log’ with type ‘double(double)’
+  122 | __MATHCALL_VEC (log,, (_Mdouble_ __x));
+      | ^~~~~~~~~~~~~~

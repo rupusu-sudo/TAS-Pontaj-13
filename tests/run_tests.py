@@ -1,7 +1,9 @@
-import subprocess as sp, pathlib as p, re, tempfile, shutil
-P=p.Path(__file__).resolve().parent
-R=P/'rapoarte'; R.mkdir(exist_ok=True)
-SRC=P/'pontaj_13.c'; source=SRC.read_text()
+import subprocess as sp, pathlib as p, re, tempfile
+ROOT=p.Path(__file__).resolve().parent.parent
+P=ROOT/'src'
+R=ROOT/'reports'/'latest'; R.mkdir(parents=True, exist_ok=True)
+DRIVER=ROOT/'tests'/'driver.c'
+SRC=P/'pontaj_13.c'; source=SRC.read_text(encoding='utf-8')
 rows=[(-1,['5'],-1,1,-1),(-2,['NULL'],-1,1,-1),(0,['NULL'],-3,1,0),(0,['5'],-3,1,0),(2,['NULL'],-2,0,None)]
 for v,ret in [(-1,0),(0,0),(1,1),(47,47),(48,48),(49,48),(2147483647,48)]: rows.append((1,[str(v)],ret,1,ret))
 for a,ret in [([0,0],0),([1,1],3),([48,0],48),([0,48],48),([0,1,1],2),([1,0,0],0),([0,0,32],48),([0,0,33],48)]: rows.append((len(a),list(map(str,a)),ret,1,ret))
@@ -10,7 +12,7 @@ compiler=sp.check_output(['gcc','--version'],text=True).splitlines()[0]
 with tempfile.TemporaryDirectory() as td:
     exe=p.Path(td)/'pontaj_test'
     flags=['gcc','-std=c11','-O0','-g','-fno-builtin-log','-fsanitize=undefined','-fno-sanitize-recover=all']
-    sp.run(flags+['pontaj_13.c','driver.c','-o',str(exe)],cwd=P,check=True)
+    sp.run(flags+['pontaj_13.c',str(DRIVER),'-o',str(exe)],cwd=P,check=True)
     results={}; statuses={}
     for i,(n,arr,ret,count,last) in enumerate(rows,1):
         name=f'T{i:02}'
@@ -20,7 +22,7 @@ with tempfile.TemporaryDirectory() as td:
         ok=run.returncode==0 and got is not None and got[:2]==(ret,count) and (last is None or got[2]==last)
         statuses[name]=ok
         results[name]=f'{name} | {"PASS" if ok else "FAIL"}\nIntrare: n={n}; date={"48 x 10000" if arr[0]=="F" else ", ".join(arr)}\nAșteptat: retur={ret}; apeluri={count}; ultima={last if last is not None else "N/A"}\nComandă: pontaj_test {n} {" ".join(arr)}\nCod ieșire: {run.returncode}\nstdout:\n{run.stdout or "(gol)"}\nstderr:\n{run.stderr or "(gol)"}\n'
-    header=f'Execuție reală: {compiler}\nCompilare: {" ".join(flags)} pontaj_13.c driver.c -o pontaj_test\nFiecare caz rulează în proces separat, cu UBSan. Driver C și Python; nu Google Test.\nT01–T20 reconstruite din Tema 2; T21 suplimentar.\n\n'
+    header=f'Execuție reală: {compiler}\nCompilare: {" ".join(flags)} pontaj_13.c ../tests/driver.c -o pontaj_test\nFiecare caz rulează în proces separat, cu UBSan. Driver C și Python; nu Google Test.\nT01–T20 reconstruite din Tema 2; T21 suplimentar.\n\n'
     def save(id, cases): (R/f'{id}.txt').write_text(header+'\n'.join(results[c] for c in cases),encoding='utf-8')
     save('BUG-01',['T03','T04']);save('BUG-02',['T01','T02']);save('BUG-03',[f'T{i:02}' for i in range(6,13)]);save('BUG-04',['T03','T04']);save('BUG-05',['T21'])
     (R/'Toate_testele.txt').write_text(header+f'T01–T20: {sum(statuses[f"T{i:02}"] for i in range(1,21))}/20 PASS; T21: {"PASS" if statuses["T21"] else "FAIL"}\n\n'+'\n'.join(results.values()),encoding='utf-8')
