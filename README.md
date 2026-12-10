@@ -3,7 +3,7 @@
 
   <h1>Pontaj 13</h1>
   <p><strong>Software Testing &amp; Quality Assurance</strong></p>
-  <p>Revizuirea codului C, testare automată și raportarea defectelor.<br>Proiect de laborator TAS · Temele 1 și 2</p>
+  <p>Revizuirea codului C, testare automată și raportarea defectelor funcției <code>pontaj_13_proces</code>.<br>Proiect de laborator TAS · Temele 1 și 2</p>
 
   <a href="src/pontaj_13.c"><img alt="C" src="https://img.shields.io/badge/C-00599C?style=flat-square&logo=c&logoColor=white"></a>
   <a href="tests/run_tests.py"><img alt="Python 3" src="https://img.shields.io/badge/Python-3-3776AB?style=flat-square&logo=python&logoColor=white"></a>
@@ -11,8 +11,10 @@
   <a href="https://github.com/rupusu-sudo/TAS-Pontaj-13/issues"><img alt="14 issue-uri publicate" src="https://img.shields.io/badge/Issues-14%20publicate-0e7490?style=flat-square&logo=github&logoColor=white"></a>
 
   <p>
-    <a href="#quickstart">Quickstart</a> ·
+    <a href="#pornire-rapidă">Pornire rapidă</a> ·
     <a href="#rezultate">Rezultate</a> ·
+    <a href="#defecte-raportate">Defecte</a> ·
+    <a href="#structura-proiectului">Structură</a> ·
     <a href="docs/defects.md">Catalogul defectelor</a> ·
     <a href="https://github.com/rupusu-sudo/TAS-Pontaj-13/issues">GitHub Issues</a>
   </p>
@@ -20,9 +22,11 @@
 
 ---
 
-## Overview
+## Prezentare
 
-Pontaj 13 documentează problemele funcției `pontaj_13_proces` într-un flux reproductibil, de la codul original la dovezile de testare. Cele **14 issue-uri publicate** includ 5 defecte funcționale și 9 observații de revizuire, fiecare cu descriere, pași de reproducere, impact și raport automat.
+Proiectul urmărește un singur cod C, **păstrat nemodificat**, de la prima citire până la dovada fiecărui defect: revizuire MISRA-C:2004, testare automată cu un driver C și un stub pentru `pontaj_13_log`, retestare cu UndefinedBehaviorSanitizer (UBSan) și raportarea fiecărei probleme ca GitHub Issue.
+
+Sunt **14 issue-uri publicate**: 5 defecte funcționale și 9 observații de revizuire. Fiecare conține descriere, pași de reproducere, impact la nivel de aplicație și raportul automat atașat.
 
 <table>
 <tr>
@@ -47,9 +51,19 @@ Scenarii funcționale, driver C, stub pentru log și retestare cu UBSan.
 </tr>
 </table>
 
-## Quickstart
+## Pornire rapidă
 
-**Necesare:** Python 3, GCC cu UndefinedBehaviorSanitizer, Linux sau WSL.
+**Necesare:** Linux sau WSL, Python 3, GCC cu suport UndefinedBehaviorSanitizer.
+
+Pe Ubuntu / WSL, dependențele se instalează cu `sudo apt install build-essential python3`. Verificarea mediului:
+
+```bash
+python3 --version
+gcc --version
+echo 'int main(void){return 0;}' | gcc -fsanitize=undefined -x c - -o /dev/null && echo "UBSan OK"
+```
+
+Rularea suitei:
 
 ```bash
 git clone https://github.com/rupusu-sudo/TAS-Pontaj-13.git
@@ -57,7 +71,9 @@ cd TAS-Pontaj-13
 python3 tests/run_tests.py
 ```
 
-O nouă rulare generează rapoarte în `reports/latest/`, fără a modifica dovezile arhivate.
+**Rezultat așteptat pe codul original:** 9 PASS și 12 FAIL din 21 de teste funcționale. Eșecurile sunt păstrate intenționat, pentru că demonstrează defectele raportate, nu sunt erori ale suitei.
+
+O nouă rulare scrie rapoartele în `reports/latest/`, fără a modifica dovezile arhivate din `reports/functional/` și `reports/review/`.
 
 ## Rezultate
 
@@ -73,7 +89,7 @@ O nouă rulare generează rapoarte în `reports/latest/`, fără a modifica dove
 | Revizuire · REV-01–REV-09 | 9 | 0 | 9 |
 
 > [!NOTE]
-> Retestarea pe codul original a folosit GCC, Python și UBSan, nu Google Test în Visual Studio. Verificările de revizuire sunt locale, nu o certificare MISRA. Eșecurile sunt așteptate pe implementarea originală.
+> Retestarea pe codul original a folosit GCC, Python și UBSan, nu Google Test în Visual Studio. Verificările de revizuire sunt locale și nu constituie o certificare MISRA. Eșecurile sunt așteptate pe implementarea originală.
 
 ### Exemplu de defect reprodus
 
@@ -89,6 +105,15 @@ stderr:
 pontaj_13.c:35:25: runtime error: division by zero
 ```
 
+Cum se citește un raport:
+
+| Câmp | Semnificație |
+| :--- | :--- |
+| `Intrare` | Parametrii scenariului trimiși driverului |
+| `Așteptat` | Valoarea returnată, numărul de apeluri către stub-ul `pontaj_13_log` și ultima valoare jurnalizată |
+| `Comandă` | Comanda exactă, pentru reproducere manuală |
+| `stderr` | Mesajul UBSan, cu locul defectului (`fișier:linie:coloană`) |
+
 [Raport BUG-03 →](reports/functional/BUG-03.txt) · [Issue #3 →](https://github.com/rupusu-sudo/TAS-Pontaj-13/issues/3) · [Raport complet →](reports/summary.txt)
 
 ## Defecte raportate
@@ -103,6 +128,8 @@ pontaj_13.c:35:25: runtime error: division by zero
 
 <details>
 <summary><strong>Vezi și cele 9 observații de revizuire</strong></summary>
+
+<br>
 
 | Issue | Observație | Raport |
 | :--- | :--- | :--- |
@@ -122,10 +149,31 @@ pontaj_13.c:35:25: runtime error: division by zero
 
 ```mermaid
 flowchart LR
-    A["Cod C original"] --> B["Driver + stub"]
-    B --> C["Python / UBSan"]
-    C --> D["Rapoarte"]
-    D --> E["GitHub Issues"]
+    A["<b>Cod C original</b><br/>src/pontaj_13.c<br/>nemodificat"] --> B["<b>Driver + stub</b><br/>driver C<br/>stub pontaj_13_log"]
+    B --> C["<b>Execuție</b><br/>run_tests.py<br/>GCC + UBSan"]
+    C --> D["<b>Rapoarte</b><br/>reports/<br/>summary.txt"]
+    D --> E["<b>GitHub Issues</b><br/>#1 – #14"]
+```
+
+## Structura proiectului
+
+```text
+.
+├── src/
+│   └── pontaj_13.c        # implementarea originală, fără remedieri
+├── tests/
+│   ├── run_tests.py       # runner: rulează suita și generează rapoartele
+│   └── …                  # driver C și stub pentru pontaj_13_log
+├── reports/
+│   ├── README.md          # ghid pentru rapoarte
+│   ├── summary.txt        # centralizarea rezultatelor
+│   ├── functional/        # BUG-01 … BUG-05
+│   ├── review/            # REV-01 … REV-09
+│   └── latest/            # generat la fiecare rulare
+└── docs/
+    ├── methodology.md     # procedura de verificare și limitele ei
+    ├── defects.md         # catalogul defectelor
+    └── assets/            # sigla și bannerul din acest README
 ```
 
 ## Documentație
