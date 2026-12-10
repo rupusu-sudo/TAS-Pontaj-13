@@ -1,44 +1,99 @@
-<p align="center">
-  <img src="docs/assets/readme-banner.svg" alt="Pontaj 13 — 21 de teste, 9 trecute, 12 eșuate, 14 issue-uri publicate" width="100%">
-</p>
+<div align="center">
+  <img src="docs/assets/pontaj-mark.svg" width="104" alt="Pontaj 13 QA">
 
-<h3 align="center">Testare automată. Defecte documentate. Dovezi reproductibile.</h3>
+  <h1>Pontaj 13</h1>
+  <p><strong>Software Testing &amp; Quality Assurance</strong></p>
+  <p>Revizuirea codului C, testare automată și raportarea defectelor.<br>Proiect de laborator TAS · Temele 1 și 2</p>
 
-<p align="center">
-  <a href="docs/defects.md"><strong>Catalogul defectelor</strong></a> &nbsp;·&nbsp;
-  <a href="reports/README.md"><strong>Rapoarte de testare</strong></a> &nbsp;·&nbsp;
-  <a href="https://github.com/rupusu-sudo/TAS-Pontaj-13/issues"><strong>GitHub Issues</strong></a>
-</p>
+  <a href="src/pontaj_13.c"><img alt="C" src="https://img.shields.io/badge/C-00599C?style=flat-square&logo=c&logoColor=white"></a>
+  <a href="tests/run_tests.py"><img alt="Python 3" src="https://img.shields.io/badge/Python-3-3776AB?style=flat-square&logo=python&logoColor=white"></a>
+  <a href="docs/methodology.md"><img alt="GCC și UBSan" src="https://img.shields.io/badge/GCC-UBSan-475569?style=flat-square"></a>
+  <a href="https://github.com/rupusu-sudo/TAS-Pontaj-13/issues"><img alt="14 issue-uri publicate" src="https://img.shields.io/badge/Issues-14%20publicate-0e7490?style=flat-square&logo=github&logoColor=white"></a>
+
+  <p>
+    <a href="#quickstart">Quickstart</a> ·
+    <a href="#rezultate">Rezultate</a> ·
+    <a href="docs/defects.md">Catalogul defectelor</a> ·
+    <a href="https://github.com/rupusu-sudo/TAS-Pontaj-13/issues">GitHub Issues</a>
+  </p>
+</div>
 
 ---
 
-## 01 / Despre proiect
+## Overview
 
-Lucrare TAS dedicată analizei funcției `pontaj_13_proces`. Reunește revizuirea de cod din Tema 1 și testarea automată din Tema 2, cu raportarea fiecărui defect prin GitHub Issues.
+Pontaj 13 documentează problemele funcției `pontaj_13_proces` într-un flux reproductibil, de la codul original la dovezile de testare. Cele **14 issue-uri publicate** includ 5 defecte funcționale și 9 observații de revizuire, fiecare cu descriere, pași de reproducere, impact și raport automat.
 
-| Componentă | Obiectiv |
-| :--- | :--- |
-| **Code review** | Identificarea problemelor de structură și mentenanță |
-| **Test automation** | Reproducerea defectelor pe implementarea originală |
-| **Defect tracking** | Descriere, reproducere, impact și dovezi pentru fiecare issue |
+<table>
+<tr>
+<td width="50%" valign="top">
 
-## 02 / Rezultatele testării
+**Tema 1 · Code review**
+
+Revizuire MISRA-C:2004, analiză de structură și riscuri de implementare.
+
+[Metodologia →](docs/methodology.md)
+
+</td>
+<td width="50%" valign="top">
+
+**Tema 2 · Test automation**
+
+Scenarii funcționale, driver C, stub pentru log și retestare cu UBSan.
+
+[Rapoartele →](reports/README.md)
+
+</td>
+</tr>
+</table>
+
+## Quickstart
+
+**Necesare:** Python 3, GCC cu UndefinedBehaviorSanitizer, Linux sau WSL.
+
+```bash
+git clone https://github.com/rupusu-sudo/TAS-Pontaj-13.git
+cd TAS-Pontaj-13
+python3 tests/run_tests.py
+```
+
+O nouă rulare generează rapoarte în `reports/latest/`, fără a modifica dovezile arhivate.
+
+## Rezultate
+
+<p align="center">
+  <a href="reports/summary.txt"><img width="720" src="docs/assets/readme-banner.svg" alt="21 teste funcționale: 9 trecute, 12 eșuate; 14 issue-uri publicate; rata de trecere 42,9%"></a>
+</p>
 
 | Suită | Executate | PASS | FAIL |
 | :--- | ---: | ---: | ---: |
 | Tema 2 · T01–T20 | 20 | 9 | 11 |
 | Overflow · T21 | 1 | 0 | 1 |
-| **Total teste funcționale** | **21** | **9** | **12** |
+| **Total funcțional** | **21** | **9** | **12** |
 | Revizuire · REV-01–REV-09 | 9 | 0 | 9 |
 
 > [!NOTE]
-> Rezultatele sunt arhivate din retestarea codului original cu GCC, Python și UBSan. Eșecurile sunt așteptate. Verificările REV sunt probe locale de compilare și analiză statică, nu o certificare MISRA.
+> Retestarea pe codul original a folosit GCC, Python și UBSan, nu Google Test în Visual Studio. Verificările de revizuire sunt locale, nu o certificare MISRA. Eșecurile sunt așteptate pe implementarea originală.
 
-[Raport complet de execuție →](reports/summary.txt)
+### Exemplu de defect reprodus
 
-## 03 / Defecte identificate
+Extras din raportul arhivat T08 (împărțire la zero):
 
-| Issue | Defect funcțional | Severitate | Dovadă |
+```text
+T08 | FAIL
+Intrare: n=1; date=1
+Așteptat: retur=1; apeluri=1; ultima=1
+Comandă: pontaj_test 1 1
+Cod ieșire: 1
+stderr:
+pontaj_13.c:35:25: runtime error: division by zero
+```
+
+[Raport BUG-03 →](reports/functional/BUG-03.txt) · [Issue #3 →](https://github.com/rupusu-sudo/TAS-Pontaj-13/issues/3) · [Raport complet →](reports/summary.txt)
+
+## Defecte raportate
+
+| Issue | Defect funcțional | Severitate | Raport |
 | :--- | :--- | :--- | :--- |
 | [#1](https://github.com/rupusu-sudo/TAS-Pontaj-13/issues/1) | Retur incorect pentru n = 0 | Majoră | [BUG-01](reports/functional/BUG-01.txt) |
 | [#2](https://github.com/rupusu-sudo/TAS-Pontaj-13/issues/2) | Lipsa jurnalizării pentru n negativ | Majoră | [BUG-02](reports/functional/BUG-02.txt) |
@@ -47,9 +102,9 @@ Lucrare TAS dedicată analizei funcției `pontaj_13_proces`. Reunește revizuire
 | [#5](https://github.com/rupusu-sudo/TAS-Pontaj-13/issues/5) | Overflow al sumei ponderate | Majoră | [BUG-05](reports/functional/BUG-05.txt) |
 
 <details>
-<summary><strong>Observații de revizuire (9 issue-uri)</strong></summary>
+<summary><strong>Vezi și cele 9 observații de revizuire</strong></summary>
 
-| Issue | Problemă | Dovadă |
+| Issue | Observație | Raport |
 | :--- | :--- | :--- |
 | [#6](https://github.com/rupusu-sudo/TAS-Pontaj-13/issues/6) | Conflict cu log din biblioteca standard | [REV-01](reports/review/REV-01.txt) |
 | [#7](https://github.com/rupusu-sudo/TAS-Pontaj-13/issues/7) | Tipuri fără dimensiune explicită | [REV-02](reports/review/REV-02.txt) |
@@ -63,66 +118,28 @@ Lucrare TAS dedicată analizei funcției `pontaj_13_proces`. Reunește revizuire
 
 </details>
 
-[**Vezi toate cele 14 issue-uri →**](https://github.com/rupusu-sudo/TAS-Pontaj-13/issues)
-
-## 04 / Reproducerea testelor
-
-**Mediu recomandat:** Linux sau WSL · Python 3 · GCC cu UndefinedBehaviorSanitizer.
-
-```bash
-git clone https://github.com/rupusu-sudo/TAS-Pontaj-13.git
-cd TAS-Pontaj-13
-python3 tests/run_tests.py
-```
-
-O nouă rulare scrie rapoartele în `reports/latest/`, fără a suprascrie dovezile arhivate.
+## Cum funcționează
 
 ```mermaid
 flowchart LR
-    A["Cod original"] --> B["Driver C + stub"]
-    B --> C["Runner Python / UBSan"]
-    C --> D["Rapoarte de testare"]
+    A["Cod C original"] --> B["Driver + stub"]
+    B --> C["Python / UBSan"]
+    C --> D["Rapoarte"]
     D --> E["GitHub Issues"]
 ```
 
-## 05 / Structura repository-ului
+## Documentație
 
-| Director | Conținut |
+| Resursă | Conținut |
 | :--- | :--- |
-| [`src/`](src/) | Implementarea originală C, fără remedieri |
-| [`tests/`](tests/) | Driver, stub și runner Python |
-| [`reports/`](reports/) | Dovezi arhivate, organizate pe defecte funcționale și revizuire |
-| [`docs/`](docs/) | Metodologie, catalog și identitate vizuală |
-
-<details>
-<summary>Arborele complet al proiectului</summary>
-
-```text
-TAS-Pontaj-13/
-├── src/
-│   └── pontaj_13.c
-├── tests/
-│   ├── driver.c
-│   └── run_tests.py
-├── reports/
-│   ├── functional/
-│   ├── review/
-│   ├── summary.txt
-│   └── README.md
-├── docs/
-│   ├── assets/
-│   ├── defects.md
-│   └── methodology.md
-└── README.md
-```
-</details>
-
-## 06 / Documentație
-
-- [Metodologia și limitele verificărilor](docs/methodology.md)
-- [Catalogul complet al problemelor](docs/defects.md)
-- [Rapoartele testelor automate](reports/README.md)
+| [Source code](src/) | Implementarea originală, fără remedieri |
+| [Test suite](tests/) | Driver C și runner Python |
+| [Test evidence](reports/) | Rapoarte individuale și centralizare |
+| [Defect catalog](docs/defects.md) | Trasabilitate completă a celor 14 probleme |
+| [Methodology](docs/methodology.md) | Procedură de verificare și limite |
 
 ---
 
-<p align="center"><sub>TAS · Pontaj 13 &nbsp; / &nbsp; Software Testing &amp; Quality Assurance</sub></p>
+<div align="center">
+  <sub>Proiect academic · TAS · Pontaj 13</sub>
+</div>
